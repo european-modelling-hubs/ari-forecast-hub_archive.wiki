@@ -1,6 +1,6 @@
-Each forecast should be stored as a comma-separated value (csv) file in your `model-output/team-model` folder.
+Each forecast should be stored as a comma-separated value (CSV) file in your `model-output/team-model` folder.
 
-The csv file must use a standardised file name, and contain specific variable names and values which identify the forecast you are submitting. This allows us to evaluate and compare across forecasts. The automatic check validates both the filename and file contents to ensure the file can be used in the visualization and ensemble forecasting.
+The CSV file must use a standardised file name, and contain specific variable names and values which identify the forecast you are submitting. This allows us to evaluate and compare across forecasts. The automatic check validates both the filename and file contents to ensure the file can be used in the visualization and ensemble forecasting.
 
 ## File name
 Each forecast file within the subdirectory should have the following name format:
@@ -11,13 +11,13 @@ The date `YYYY-MM-DD` is the origin date of the forecast (i.e., last day of subm
 
 ## File format
 ### Required variables
-The csv file must be contain only the following columns (in any order). No additional columns are allowed.
+The CSV file must be contain only the following columns (in any order). No additional columns are allowed.
 
 | column | column type | description |
 | -------- | -------- | ------- |
-| [`origin_date`](#origin_date) | date | Date as **YYYY-MM-DD**, last day of submission window |
+| [`origin_date`](#origin_date) | date | Date as **YYYY-MM-DD**, last day of submission window (Wednesday) |
 | [`target`](#target) | string | Fixed value: **"ARI incidence"**|
-| [`target_end_date`](#target_date) | date | Date in format **YYYY-MM-DD**: the last day of the target week |
+| [`target_end_date`](#target_date) | date | Date in format **YYYY-MM-DD**: the last day of the target week (Sunday) |
 | [`horizon`](#target_horizon) | integer | Week ahead from 1 to 4, i.e. target week of the forecast, starting from the week corresponding to the last ERVISS data update|
 | [`location`](#location) | string | An **ISO-2** country code |
 | [`output_type`](#output_type) | string | One of **"quantile"** or **"median"** |
@@ -34,12 +34,12 @@ Values in the `target` column must be a character (string) equal to **"ARI incid
 ##### target\_end\_date
 Values in the `target_end_date` column must be a date in the format `YYYY-MM-DD`.
 
-This is the date for the forecast `target` and will be the Sunday at the end of the week time period. We provide a [template csv](https://github.com/european-modelling-hubs/flu-forecast-hub/blob/main/supporting-files/isoweeks_2023-2024.csv) to convert between an ISO week and its end date.
+This is the date for the forecast `target` and will be the Sunday at the end of the week time period. We provide a [template CSV](https://github.com/european-modelling-hubs/flu-forecast-hub/blob/main/supporting-files/isoweeks_2023-2024.csv) to convert between an ISO week and its end date.
 
 ##### horizon
 Values in the `horizon` column must be an integer indicating the week ahead (from 1 to 4) to which the forecast is referred. The horizon is computed with respect to the week of the last ERVISS data update. Consult the `forecasting_weeks` file for a correlation between the origin_date and the dates to which the horizons are related.
 
-We use the [ISO week format](https://en.wikipedia.org/wiki/ISO_week_date). Each week starts on Monday and ends on Sunday. For more details check the [template file](https://github.com/european-modelling-hubs/flu-forecast-hub/blob/main/supporting-files/isoweeks_2023-2024.csv) for csv files converting between dates and ISO weeks.
+We use the [ISO week format](https://en.wikipedia.org/wiki/ISO_week_date). Each week starts on Monday and ends on Sunday. For more details check the [template file](https://github.com/european-modelling-hubs/flu-forecast-hub/blob/main/supporting-files/isoweeks_2023-2024.csv) for CSV files converting between dates and ISO weeks.
 
 ##### location
 Values in the `location` column must be one of the [ISO 3166-1 alpha-2](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2) (ISO-2) geocodes. We provide a [geocode file](https://github.com/european-modelling-hubs/flu-forecast-hub/blob/main/supporting-files/locations_iso2_codes.csv) to convert between country names and ISO-2 code, or if using R, you can use the [countrycode package](https://cran.r-project.org/web/packages/countrycode/index.html).
