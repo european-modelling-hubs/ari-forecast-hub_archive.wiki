@@ -20,7 +20,7 @@ Each modeling team is free to use additional data to inform their models and imp
 
 
 ## Horizon
-For ARI incidence forecasts, we focus on horizons between 1 and 4 weeks ahead. The horizon is computed with respect to the week of the last available ground truth target data point and not to the date when the forecast is produced and submitted.
+For ARI incidence forecasts, we focus on horizons between 1 and 4 weeks ahead. The horizon is computed with respect to the week of the last available ground truth target data point and not to the date when the forecast is produced and submitted. Beginning from forecasting round 11 of the 2023-2024 season, we've introduced the inclusion of horizons 0 and -1. These horizons are also calculated in relation to the week of the last available ground truth target data point. Although these horizons are not currently being evaluated, there is potential for their utilization in the future to gauge the models' capability for nowcasting.
 
 ## Date format
 All dates used in the forecast submission should use the [ISO week format](https://en.wikipedia.org/wiki/ISO_week_date). Each week starts on Monday and ends on Sunday.
