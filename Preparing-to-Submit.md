@@ -41,3 +41,5 @@ The steps above are explained in more detail in the following pages, providing i
 
 If you are new to GitHub and pull request, here are some helpful beginner [guides to Github](https://makeapullrequest.com/).
 
+## Video Tutorial
+[![IMAGE ALT TEXT HERE](https://github.com/european-modelling-hubs/hub-tools/blob/main/submission_tutorial_img.png)](https://www.youtube.com/watch?v=Gpyc2fr9PYw)
